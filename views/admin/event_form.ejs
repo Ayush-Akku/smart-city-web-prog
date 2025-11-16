@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <%- include('../partials/head', { title: event ? 'Edit Event' : 'New Event' }) %>
+<body>
+  <%- include('../partials/header') %>
+  <section class="section">
+    <div style="max-width:700px; margin:0 auto;">
+      <h2><%= event ? 'Edit Event' : 'Create Event' %></h2>
+      <form action="<%= event ? '/admin/events/' + event._id + '?_method=PUT' : '/admin/events' %>" method="POST">
+        <div class="form-group">
+          <label>Title</label>
+          <input name="title" type="text" value="<%= event ? event.title : '' %>" required>
+        </div>
+        <div class="form-group">
+          <label>Summary</label>
+          <textarea name="summary" required><%= event ? event.summary : '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input name="date" type="date" value="<%= event ? event.date.toISOString().substring(0,10) : '' %>" required>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input name="location" type="text" value="<%= event ? event.location : '' %>">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input name="category" type="text" value="<%= event ? event.category : '' %>">
+        </div>
+        <button class="submit-btn" type="submit">Save</button>
+      </form>
+    </div>
+  </section>
+  <%- include('../partials/footer') %>
+</body>
+</html>

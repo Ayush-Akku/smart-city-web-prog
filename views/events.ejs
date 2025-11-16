@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <%- include('partials/head', { title: 'Events' }) %>
+<body>
+  <%- include('partials/header') %>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-badge">📅 Events</div>
+      <h2 class="section-title">City <span class="title-gradient">Events</span></h2>
+      <p class="section-description">Upcoming and scheduled events in the city.</p>
+    </div>
+
+    <div id="eventsContainer" class="news-grid" style="max-width: 1100px; margin:0 auto;"></div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <!-- oop.js contains EventManager class that fetches /api/events and renders -->
+  <script src="/js/oop.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const manager = new EventManager('#eventsContainer');
+      manager.loadAndRender();
+    });
+  </script>
+</body>
+</html>

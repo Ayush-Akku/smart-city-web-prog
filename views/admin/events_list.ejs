@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <%- include('../partials/head', { title: 'Admin - Events' }) %>
+<body>
+  <%- include('../partials/header') %>
+  <section class="section">
+    <div style="max-width:1100px; margin: 0 auto;">
+      <h2>Events Admin <a href="/admin/events/new" class="submit-btn" style="width:auto; display:inline-block; margin-left:1rem;">New Event</a></h2>
+      <table style="width:100%; border-collapse: collapse; margin-top:1rem;">
+        <thead>
+          <tr>
+            <th style="text-align:left; padding:.5rem;">Title</th>
+            <th style="padding:.5rem;">Date</th>
+            <th style="padding:.5rem;">Category</th>
+            <th style="padding:.5rem;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% events.forEach(ev => { %>
+            <tr>
+              <td style="padding:.5rem;"><%= ev.title %></td>
+              <td style="padding:.5rem;"><%= ev.date.toDateString() %></td>
+              <td style="padding:.5rem;"><%= ev.category %></td>
+              <td style="padding:.5rem;">
+                <a href="/admin/events/edit/<%= ev._id %>">Edit</a> |
+                <form action="/admin/events/<%= ev._id %>?_method=DELETE" method="POST" style="display:inline;">
+                  <button type="submit" style="background:none; border:none; color:#ef4444; cursor:pointer;">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <%- include('../partials/footer') %>
+</body>
+</html>

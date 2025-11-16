@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <%- include('../partials/head', { title: item ? 'Edit News' : 'Create News' }) %>
+<body>
+  <%- include('../partials/header') %>
+  <section class="section">
+    <div style="max-width:700px; margin:0 auto;">
+      <h2><%= item ? 'Edit News' : 'Create News' %></h2>
+      <form action="<%= item ? '/admin/news/' + item._id + '?_method=PUT' : '/admin/news' %>" method="POST">
+        <div class="form-group">
+          <label>Title</label>
+          <input name="title" type="text" value="<%= item ? item.title : '' %>" required>
+        </div>
+        <div class="form-group">
+          <label>Summary</label>
+          <textarea name="summary" required><%= item ? item.summary : '' %></textarea>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <input name="category" type="text" value="<%= item ? item.category : '' %>">
+        </div>
+        <div class="form-group">
+          <label>Source Link</label>
+          <input name="sourceLink" type="text" value="<%= item ? item.sourceLink : '' %>">
+        </div>
+        <button class="submit-btn" type="submit">Save</button>
+      </form>
+    </div>
+  </section>
+  <%- include('../partials/footer') %>
+</body>
+</html>

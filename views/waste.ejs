@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="hero"><h1>Waste Management</h1><p>Bin fill levels, routes and schedules.</p></section>
+
+<section>
+  <h2>Bins needing collection</h2>
+  <% for(let i=0;i<25;i++){ %>
+    <div class="item">
+      <h3>Bin #<%= 1000+i %></h3>
+      <p>Location: Sector <%= (i%12)+1 %></p>
+      <p>Fill level: <%= Math.floor(Math.random()*100) %>%</p>
+    </div>
+  <% } %>
+</section>
+
+<section class="long">
+  <h2>Collection history</h2>
+  <% for(let d=0;d<40;d++){ %>
+    <p>Collection record — <%= new Date(Date.now()-d*86400000).toDateString() %> — 1200kg collected</p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<section class="hero"><h1>Hospital & Health Services</h1><p>List of hospitals, bed availability, and emergency contacts.</p></section>
+
+<section>
+  <% for(let i=0;i<20;i++){ %>
+    <div class="item">
+      <h3>Hospital <%= i+1 %> Medical Center</h3>
+      <p>Address: Sector <%= (i%10)+1 %></p>
+      <p>Beds available: <%= Math.floor(Math.random()*100) %></p>
+      <p>Contact: +91-<%= Math.floor(9000000000 + Math.random()*100000000) %></p>
+    </div>
+  <% } %>
+</section>
+
+<section class="long">
+  <h2>Health Alerts</h2>
+  <% for(let a=0;a<10;a++){ %>
+    <article><h4>Alert <%= a+1 %></h4><p>Details about local health advisory and recommended actions.</p></article>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

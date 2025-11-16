@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <%- include('partials/head', { title: 'News' }) %>
+<body>
+  <%- include('partials/header') %>
+
+  <section class="section" style="background: #f8fafc;">
+    <div class="section-header">
+      <div class="section-badge">📰 City Updates</div>
+      <h2 class="section-title">Latest City <span class="title-gradient">News</span></h2>
+      <p class="section-description">Stay informed with the latest updates and announcements.</p>
+    </div>
+
+    <div id="newsContainer" class="news-grid" style="max-width:1100px; margin:0 auto;"></div>
+  </section>
+
+  <%- include('partials/footer') %>
+
+  <script src="/js/oop.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const newsManager = new NewsManager('#newsContainer');
+      newsManager.loadAndRender();
+    });
+  </script>
+</body>
+</html>

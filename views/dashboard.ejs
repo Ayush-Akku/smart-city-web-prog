@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Smart City Dashboard</h1>
+  <p>Overview of city systems, KPIs, alerts and live feed.</p>
+</section>
+
+<section class="kpis">
+  <h2>Key Performance Indicators</h2>
+  <div class="grid">
+    <div class="card"><h3>Active Sensors</h3><p>1,234</p></div>
+    <div class="card"><h3>Traffic Alerts</h3><p>12</p></div>
+    <div class="card"><h3>Pending Collections</h3><p>23</p></div>
+    <div class="card"><h3>Hospitals Online</h3><p>8</p></div>
+  </div>
+</section>
+
+<section class="long">
+  <h2>Live feeds</h2>
+  <% for(let i=0;i<12;i++){ %>
+    <article class="feed">
+      <h3>Feed <%= i+1 %> — Traffic camera / sensor</h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer at semper lorem. Cras volutpat nibh non lectus placerat, sit amet dictum arcu dictum.</p>
+    </article>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

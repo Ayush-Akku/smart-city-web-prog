@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="hero"><h1>Citizen Services Portal</h1><p>Apply for permits, raise complaints, and track service requests.</p></section>
+
+<section>
+  <h2>Quick actions</h2>
+  <ul>
+    <li>Report pothole</li>
+    <li>Apply for permit</li>
+    <li>Request waste pickup</li>
+    <li>View utility bills</li>
+  </ul>
+</section>
+
+<section class="long">
+  <h2>Recent requests</h2>
+  <% for(let i=0;i<30;i++){ %>
+    <div class="item">
+      <h4>Request #<%= 5000+i %></h4>
+      <p>Type: <%= ['pothole','waste','billing','permit'][i%4] %></p>
+      <p>Status: <%= ['open','in-progress','closed'][i%3] %></p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

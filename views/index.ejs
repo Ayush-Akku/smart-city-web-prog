@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <%- include('partials/head', { title: 'Smart City - Home' }) %>
+<body>
+  <%- include('partials/header') %>
+
+  <!-- Hero & main content - adapted from uploaded index.html -->
+  <section id="home" class="hero-section">
+    <div class="hero-container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">🔊 Future Cities Research</div>
+          <h1 class="hero-title">
+            Tomorrow's <span class="title-gradient">Smart Cities</span> Start Today
+          </h1>
+          <p class="hero-description">
+            Pioneering the intersection of technology, sustainability, and urban innovation.
+          </p>
+          <div class="hero-features">
+            <div class="feature-card"><div class="feature-icon">🛡</div><strong>Secure IoT</strong></div>
+            <div class="feature-card"><div class="feature-icon">💡</div><strong>AI Solutions</strong></div>
+            <div class="feature-card"><div class="feature-icon">🌲</div><strong>Sustainable</strong></div>
+            <div class="feature-card"><div class="feature-icon">📊</div><strong>Analytics</strong></div>
+          </div>
+        </div>
+        <div>
+          <div class="hero-image-container">
+            <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b" alt="Smart City" class="hero-image" id="heroImage">
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" data-target="15000">0</div>
+          <div class="stat-label">Citizens Served</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="30">0</div>
+          <div class="stat-label">% Energy Saved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-target="25">0</div>
+          <div class="stat-label">Green Spaces</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Small previews of events/news -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">Upcoming <span class="title-gradient">Events</span></h2>
+    </div>
+    <div class="news-grid" style="max-width: 1000px; margin: 0 auto;">
+      <% events.forEach(ev => { %>
+        <div class="news-card">
+          <span class="news-category category-events"><%= ev.category %></span>
+          <h3 class="news-title"><%= ev.title %></h3>
+          <p class="news-summary"><%= ev.summary %></p>
+          <p style="color:#64748b; font-size:.9rem;">Date: <%= ev.date.toDateString() %> — <%= ev.location || 'TBA' %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f8fafc;">
+    <div class="section-header">
+      <h2 class="section-title">Latest <span class="title-gradient">News</span></h2>
+    </div>
+    <div class="news-grid" style="max-width:1000px; margin:0 auto;">
+      <% news.forEach(item => { %>
+        <div class="news-card">
+          <span class="news-category category-infrastructure"><%= item.category %></span>
+          <h3 class="news-title"><%= item.title %></h3>
+          <p class="news-summary"><%= item.summary %></p>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <%- include('partials/footer') %>
+  <script src="/js/script.js"></script>
+</body>
+</html>
